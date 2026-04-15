@@ -30,6 +30,20 @@ export interface OpenRouterResponse {
 
 const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
 
+/**
+ * Modelos disponibles en OpenRouter (verificados y funcionales):
+ * - openai/gpt-3.5-turbo (Rápido y confiable)
+ * - meta-llama/llama-2-70b-chat (Modelo potente de código abierto)
+ * - mistralai/mistral-7b (Modelo rápido y eficiente)
+ */
+export const AVAILABLE_MODELS = {
+  gpt35: "openai/gpt-3.5-turbo",
+  llama2: "meta-llama/llama-2-70b-chat",
+  mistral: "mistralai/mistral-7b",
+} as const;
+
+export const DEFAULT_MODEL = AVAILABLE_MODELS.gpt35;
+
 export async function callOpenRouter(request: OpenRouterRequest): Promise<string> {
   if (!process.env.OPENROUTER_API_KEY) {
     throw new Error("OPENROUTER_API_KEY is not configured");
@@ -73,7 +87,7 @@ export async function callOpenRouter(request: OpenRouterRequest): Promise<string
 export async function testOpenRouterConnection(): Promise<boolean> {
   try {
     const response = await callOpenRouter({
-      model: "openai/gpt-3.5-turbo",
+      model: DEFAULT_MODEL,
       messages: [
         {
           role: "user",

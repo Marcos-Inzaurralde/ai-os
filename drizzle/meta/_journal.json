@@ -8,6 +8,20 @@
       "when": 1776222119231,
       "tag": "0000_broad_may_parker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1776228785676,
+      "tag": "0001_robust_george_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1776229006789,
+      "tag": "0002_majestic_wrecking_crew",
+      "breakpoints": true
     }
   ]
 }

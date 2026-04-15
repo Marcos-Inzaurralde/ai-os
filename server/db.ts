@@ -187,8 +187,8 @@ export async function createOrUpdateSystemConfig(userId: number, config: Partial
     return await db.insert(systemConfigs).values({
       userId,
       defaultSystemPrompt: config.defaultSystemPrompt || "You are AI.OS, a helpful AI assistant.",
-      defaultModel: config.defaultModel || "mistral-7b-instruct",
-      defaultTemperature: config.defaultTemperature || "0.7",
+      defaultModel: config.defaultModel || "openai/gpt-3.5-turbo",
+      defaultTemperature: config.defaultTemperature?.toString() || "0.70",
       defaultMaxTokens: config.defaultMaxTokens || 2048,
     });
   }

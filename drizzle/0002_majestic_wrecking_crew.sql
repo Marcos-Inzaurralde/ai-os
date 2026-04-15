@@ -1,0 +1,2 @@
+ALTER TABLE `conversations` MODIFY COLUMN `model` varchar(128) NOT NULL DEFAULT 'openai/gpt-3.5-turbo';--> statement-breakpoint
+ALTER TABLE `systemConfigs` MODIFY COLUMN `defaultModel` varchar(128) NOT NULL DEFAULT 'openai/gpt-3.5-turbo';

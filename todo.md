@@ -95,3 +95,27 @@
 - [ ] Temas personalizables (más variantes cyberpunk)
 - [ ] Soporte para archivos adjuntos
 - [ ] Integración con modelos locales vía Hugging Face Inference API
+
+
+## Notificaciones Personalizadas
+- [x] Crear componente NotificationToast con estética cyberpunk
+- [x] Implementar hook useNotification para mostrar toasts
+- [ ] Agregar notificaciones para respuestas de IA exitosas
+- [ ] Agregar notificaciones para errores de API
+- [ ] Agregar notificaciones para CRUD de conversaciones
+- [ ] Agregar notificaciones para cambios de configuración
+
+## Diagnóstico y Reparación
+- [x] Verificar que OpenRouter está configurado correctamente
+- [x] Reemplazar modelo OpenAI por modelos disponibles en OpenRouter
+- [x] Testear conexión con OpenRouter
+- [ ] Validar respuestas de IA en tiempo real
+- [ ] Verificar persistencia de conversaciones
+- [ ] Revisar logs de errores del servidor
+
+## Despliegue
+- [ ] Exportar proyecto a GitHub
+- [ ] Configurar secretos en plataforma de despliegue
+- [ ] Desplegar en Render o Railway
+- [ ] Validar que la app está en línea
+- [ ] Realizar test de humo en producción
