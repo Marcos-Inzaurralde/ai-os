@@ -1,4 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import { useNotification } from "@/contexts/NotificationContext";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { Loader2, Plus, Trash2, Edit2 } from "lucide-react";
 
 export default function Dashboard() {
   const { user, loading, logout } = useAuth();
+  const { addNotification } = useNotification();
   const [selectedConversationId, setSelectedConversationId] = useState<number | null>(null);
   const [newConversationTitle, setNewConversationTitle] = useState("");
   const [newMessage, setNewMessage] = useState("");
@@ -23,6 +25,18 @@ export default function Dashboard() {
       setNewConversationTitle("");
       conversationsQuery.refetch();
       setSelectedConversationId(data.conversationId);
+      addNotification({
+        type: "success",
+        title: "Conversación creada",
+        message: "Nueva conversación iniciada exitosamente",
+      });
+    },
+    onError: (error) => {
+      addNotification({
+        type: "error",
+        title: "Error",
+        message: error.message || "No se pudo crear la conversación",
+      });
     },
   });
 
@@ -30,6 +44,18 @@ export default function Dashboard() {
     onSuccess: () => {
       setNewMessage("");
       selectedConvQuery?.refetch();
+      addNotification({
+        type: "success",
+        title: "Mensaje enviado",
+        message: "Tu mensaje fue procesado",
+      });
+    },
+    onError: (error) => {
+      addNotification({
+        type: "error",
+        title: "Error al enviar",
+        message: error.message || "No se pudo enviar el mensaje",
+      });
     },
   });
 
@@ -37,6 +63,18 @@ export default function Dashboard() {
     onSuccess: () => {
       setSelectedConversationId(null);
       conversationsQuery.refetch();
+      addNotification({
+        type: "success",
+        title: "Conversación eliminada",
+        message: "La conversación fue eliminada exitosamente",
+      });
+    },
+    onError: (error) => {
+      addNotification({
+        type: "error",
+        title: "Error",
+        message: error.message || "No se pudo eliminar la conversación",
+      });
     },
   });
 

@@ -100,10 +100,10 @@
 ## Notificaciones Personalizadas
 - [x] Crear componente NotificationToast con estética cyberpunk
 - [x] Implementar hook useNotification para mostrar toasts
-- [ ] Agregar notificaciones para respuestas de IA exitosas
-- [ ] Agregar notificaciones para errores de API
-- [ ] Agregar notificaciones para CRUD de conversaciones
-- [ ] Agregar notificaciones para cambios de configuración
+- [x] Agregar notificaciones para respuestas de IA exitosas
+- [x] Agregar notificaciones para errores de API
+- [x] Agregar notificaciones para CRUD de conversaciones
+- [x] Agregar notificaciones para cambios de configuración
 
 ## Diagnóstico y Reparación
 - [x] Verificar que OpenRouter está configurado correctamente
