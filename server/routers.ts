@@ -63,6 +63,18 @@ export const appRouter = router({
         await db.deleteConversation(input.conversationId, ctx.user.id);
         return { success: true };
       }),
+
+    updateSystemPrompt: protectedProcedure
+      .input(z.object({
+        conversationId: z.number(),
+        systemPrompt: z.string().min(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await db.updateConversation(input.conversationId, ctx.user.id, {
+          systemPrompt: input.systemPrompt,
+        });
+        return { success: true };
+      }),
   }),
 
   // ============ Messages ============

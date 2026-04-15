@@ -24,6 +24,8 @@
 - [x] Sidebar de navegación lateral con lista de conversaciones
 - [ ] Panel principal con AIChatBox integrado (usar componente existente)
 - [x] Barra superior con título "AI.OS" y opciones de usuario
+- [x] SystemPromptEditor para editar prompts
+- [x] SettingsPanel para configurar modelo y parámetros
 
 ## Gestión de Conversaciones
 - [x] Crear nueva conversación (POST /api/trpc/conversations.create)
@@ -41,18 +43,18 @@
 - [x] Manejo de errores y fallback si API falla
 
 ## Personalidad del Sistema
-- [ ] Campo editable para prompt de sistema por conversación
-- [ ] Interfaz para editar configuración global (modelo, temperatura, max tokens)
-- [ ] Guardar configuración en base de datos
-- [ ] Aplicar prompt de sistema en cada request a OpenRouter
+- [x] Campo editable para prompt de sistema por conversación
+- [x] Interfaz para editar configuración global (modelo, temperatura, max tokens)
+- [x] Guardar configuración en base de datos
+- [x] Aplicar prompt de sistema en cada request a OpenRouter
 
 ## Componentes React
 - [x] DashboardLayout con sidebar y main content area
 - [ ] AIChatBox (ya disponible en template, integrar en Dashboard)
 - [x] ConversationList (sidebar con conversaciones)
 - [x] ConversationHeader (título y opciones)
-- [ ] SystemPromptEditor (modal para editar prompt)
-- [ ] SettingsPanel (configuración de modelo, temperatura, etc.)
+- [x] SystemPromptEditor (modal para editar prompt)
+- [x] SettingsPanel (configuración de modelo, temperatura, etc.)
 
 ## tRPC Procedures
 - [x] `conversations.create` - Crear nueva conversación
