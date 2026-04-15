@@ -43,6 +43,12 @@
 }
 
 :root {
+  /* Cyberpunk Neon Colors */
+  --neon-cyan: 0 255 200;
+  --neon-magenta: 255 0 150;
+  --neon-lime: 0 255 100;
+  --neon-purple: 200 0 255;
+
   --primary: var(--color-blue-700);
   --primary-foreground: var(--color-blue-50);
   --sidebar-primary: var(--color-blue-600);
@@ -83,34 +89,34 @@
   --primary-foreground: var(--color-blue-50);
   --sidebar-primary: var(--color-blue-500);
   --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.8 0 0);
+  --accent: oklch(0.5 0.3 200);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.6 0.25 30);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.2 0 0);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.5 0.3 200);
   --chart-1: var(--color-blue-300);
   --chart-2: var(--color-blue-500);
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-accent: oklch(0.5 0.3 200);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.2 0 0);
+  --sidebar-ring: oklch(0.5 0.3 200);
 }
 
 @layer base {
@@ -158,6 +164,87 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  /* Cyberpunk Neon Button */
+  .btn-neon-cyan {
+    @apply px-4 py-2 font-semibold rounded border-2 border-cyan-400 bg-cyan-400/10 text-cyan-400 transition-all duration-200;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.3);
+    &:hover {
+      @apply bg-cyan-400/20 border-cyan-300;
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.6);
+    }
+  }
+
+  .btn-neon-magenta {
+    @apply px-4 py-2 font-semibold rounded border-2 border-pink-500 bg-pink-500/10 text-pink-500 transition-all duration-200;
+    box-shadow: 0 0 20px rgba(255, 0, 150, 0.3);
+    &:hover {
+      @apply bg-pink-500/20 border-pink-400;
+      box-shadow: 0 0 30px rgba(255, 0, 150, 0.6);
+    }
+  }
+
+  /* Terminal Input */
+  .input-terminal {
+    @apply bg-background border-2 border-cyan-500/50 text-foreground px-3 py-2 rounded font-mono;
+    font-family: 'IBM Plex Mono', monospace;
+    &:focus {
+      @apply outline-none border-cyan-400;
+      box-shadow: 0 0 15px rgba(0, 255, 200, 0.4);
+    }
+  }
+
+  /* Glowing Text */
+  .text-glow-cyan {
+    @apply text-cyan-400;
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.8);
+  }
+
+  .text-glow-magenta {
+    @apply text-pink-500;
+    text-shadow: 0 0 10px rgba(255, 0, 150, 0.8);
+  }
+
+  /* Card with Neon Border */
+  .card-neon {
+    @apply bg-card border-2 border-cyan-500/30 rounded-lg p-4;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+    transition: all 0.3s ease;
+    &:hover {
+      @apply border-cyan-400/60;
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+    }
+  }
+
+  /* Sidebar */
+  .sidebar-os {
+    @apply bg-background border-r-2 border-cyan-500/30 h-screen overflow-y-auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 255, 200, 0.5) rgba(20, 20, 30, 0.5);
+  }
+
+  /* Header */
+  .header-os {
+    @apply border-b-2 border-cyan-500/30 px-6 py-4 flex items-center justify-between;
+    background: linear-gradient(135deg, rgba(0, 255, 200, 0.05) 0%, rgba(255, 0, 150, 0.05) 100%);
+  }
+
+  .title-os {
+    @apply text-2xl font-bold text-cyan-400;
+    letter-spacing: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Message Bubbles */
+  .message-user {
+    @apply bg-cyan-500/20 border-l-4 border-cyan-400 text-foreground rounded-lg px-4 py-3 mb-3 ml-auto max-w-xs lg:max-w-md;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .message-assistant {
+    @apply bg-pink-500/10 border-l-4 border-pink-500 text-foreground rounded-lg px-4 py-3 mb-3 mr-auto max-w-xs lg:max-w-md;
+    font-family: 'IBM Plex Mono', monospace;
   }
 
   @media (min-width: 640px) {
